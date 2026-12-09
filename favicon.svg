@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="전두상사 업무노트">
+  <rect width="64" height="64" rx="14" fill="#FDEFD3"/>
+  <rect x="14" y="10" width="36" height="44" rx="5" fill="#FFFCF7" stroke="#EBD9B4" stroke-width="3"/>
+  <rect x="14" y="10" width="9" height="44" rx="4" fill="#F6B93B"/>
+  <circle cx="18.5" cy="19" r="2.2" fill="#FFFCF7"/>
+  <circle cx="18.5" cy="29" r="2.2" fill="#FFFCF7"/>
+  <circle cx="18.5" cy="39" r="2.2" fill="#FFFCF7"/>
+  <path d="M29 22h15M29 31h15M29 40h10" stroke="#D9C9A8" stroke-width="3" stroke-linecap="round"/>
+</svg>
