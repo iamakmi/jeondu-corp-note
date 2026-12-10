@@ -655,6 +655,15 @@ body.locked .lock-screen{display:flex}
 .sync-chip[data-state="busy"] i{background:var(--c)}
 .sync-chip[data-state="off"] i{background:var(--ink-3)}
 .sync-chip[data-state="err"] i{background:#D9705F}
+@media (max-width:819px){
+  .sync-chip{padding:4px 8px;font-size:10.5px;max-width:132px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block}
+  .sync-chip i{vertical-align:1px;margin-right:4px}
+}
+@media (max-width:430px){
+  .sync-chip{max-width:30px;padding:5px 9px;gap:0}
+  .sync-chip i{margin-right:0}
+  .sync-chip #syncChipText{display:none}
+}
 .cc-mark .gdot{width:5px;height:5px;border-radius:50%;background:#2C6CB0;display:inline-block;margin-left:2px}
 .cal-cell.sel .cc-mark .gdot{background:#fff}
 .gsync .gs-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13px}
@@ -993,6 +1002,14 @@ body.locked .lock-screen{display:flex}
     var d = new Date(ms);
     return (d.getMonth()+1) + '/' + d.getDate() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
   }
+  function chipTime(ms){
+    if(!ms) return '';
+    var d = new Date(ms);
+    var now = new Date();
+    var same = d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+    var hm = pad(d.getHours()) + ':' + pad(d.getMinutes());
+    return same ? hm : ((d.getMonth()+1) + '/' + d.getDate() + ' ' + hm);
+  }
   function setSyncChip(state, text){
     var chip = $('#syncChip');
     if(chip) chip.setAttribute('data-state', state);
@@ -1095,13 +1112,13 @@ body.locked .lock-screen{display:flex}
     syncState.sheet = 'ok';
     syncFails = 0;
     try{ localStorage.setItem(SK2.last, String(lastSyncAt)); }catch(e){}
-    setSyncChip('ok', '구글 시트 저장됨 · ' + syncTimeText(lastSyncAt));
+    setSyncChip('ok', '시트 저장됨 · ' + chipTime(lastSyncAt));
     renderSyncSettings();
   }
   function markSyncError(){
     syncState.sheet = 'err';
     syncFails++;
-    setSyncChip(syncFails >= 2 ? 'off' : 'err', syncFails >= 2 ? '구글 연동 안 됨 · 기기에 저장' : '시트 저장 실패 · 다시 시도');
+    setSyncChip(syncFails >= 2 ? 'off' : 'err', syncFails >= 2 ? '구글 연동 안 됨 · 기기에 저장' : '저장 실패 · 다시 시도');
     renderSyncSettings();
   }
 
@@ -1111,7 +1128,7 @@ body.locked .lock-screen{display:flex}
     var ts = body.updatedAt;
     if(syncing) return;
     syncing = true;
-    setSyncChip('busy', '구글 시트 저장 중…');
+    setSyncChip('busy', '시트 저장 중…');
     syncPost(body).then(function(res){
       syncing = false;
       if(res && res.ok){ markSaved(); return; }
@@ -1179,11 +1196,11 @@ body.locked .lock-screen{display:flex}
       var rts = Number(st.updatedAt || 0);
       if(rts && rts > localTouch){
         applyRemote(st, rts);
-        setSyncChip('ok', '구글 시트에서 불러옴 · ' + syncTimeText(rts));
+        setSyncChip('ok', '시트에서 불러옴 · ' + chipTime(rts));
         renderSyncSettings();
         return;
       }
-      setSyncChip('ok', '구글 시트 연결됨');
+      setSyncChip('ok', '시트 연결됨');
       renderSyncSettings();
       if(localTouch > rts || (!rts && hasLocalData())) pushState();
     }).catch(function(){
@@ -1312,7 +1329,7 @@ body.locked .lock-screen{display:flex}
   }
   function syncBoot(){
     syncBooted = true;
-    setSyncChip('busy', '구글 연동 확인 중…');
+    setSyncChip('busy', '연결 확인 중…');
     renderSyncSettings();
     pullState().then(function(){ loadCalendar(true); });
     window.addEventListener('online', function(){
