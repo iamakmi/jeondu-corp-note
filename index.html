@@ -1233,6 +1233,7 @@ body.locked .lock-screen{display:flex}
       gcal.state = 'err';
       syncState.cal = 'err';
       syncFails++;
+      if(syncState.sheet === 'err') setSyncChip('off', '구글 연동 안 됨 · 기기에 저장');
       renderDayGcal();
       renderSyncSettings();
     });
