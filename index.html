@@ -1165,6 +1165,10 @@ body.locked .lock-screen{display:flex}
     renderNow();
   }
 
+  function hasLocalData(){
+    var n = Object.keys(todos || {}).length;
+    return n > 0 || (ddays && ddays.length > 0) || !!memoText;
+  }
   function pullState(){
     return jsonp({ action:'load' }).then(function(res){
       if(!res || !res.ok) throw new Error('load');
@@ -1181,7 +1185,7 @@ body.locked .lock-screen{display:flex}
       }
       setSyncChip('ok', '구글 시트 연결됨');
       renderSyncSettings();
-      if(localTouch > rts) pushState();
+      if(localTouch > rts || (!rts && hasLocalData())) pushState();
     }).catch(function(){
       markSyncError();
     });
